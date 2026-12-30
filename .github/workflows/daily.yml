@@ -1,0 +1,27 @@
+name: Daily AI news post
+
+on:
+  schedule:
+    # 06:00 UTC = 09:30 Tehran time, every day
+    - cron: "0 6 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run agent
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          # Free defaults (Google Gemini free tier). You can override them with secrets if you want.
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai' }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemini-3.6-flash' }}
+          POST_COUNT: "5"
+          MAX_AGE_HOURS: "26"
+        run: python3 agent.py
