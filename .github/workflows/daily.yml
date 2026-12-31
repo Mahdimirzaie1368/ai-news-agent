@@ -2,9 +2,28 @@ name: Daily AI news post
 
 on:
   schedule:
-    # 06:00 UTC = 09:30 Tehran time, every day
-    - cron: "0 6 * * *"
-  workflow_dispatch: {}
+    # Tehran time is UTC+3:30
+    - cron: "0 6 * * *"    # 09:30 Tehran  -> News Intelligence (Friday: weekly trends)
+    - cron: "30 10 * * *"  # 14:00 Tehran  -> AI Knowledge (teach one concept)
+    - cron: "0 16 * * *"   # 19:30 Tehran  -> AI in Action (tool + prompt)
+  workflow_dispatch:
+    inputs:
+      post_type:
+        description: "Post type (auto = pick by Tehran time)"
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - news
+          - knowledge
+          - action
+          - trend
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-news-post
 
 jobs:
   post:
@@ -22,6 +41,22 @@ jobs:
           # Free defaults (Google Gemini free tier). You can override them with secrets if you want.
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai' }}
           LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemini-3.6-flash' }}
-          POST_COUNT: "5"
-          MAX_AGE_HOURS: "26"
+          POST_TYPE: ${{ inputs.post_type || 'auto' }}
+          POST_COUNT: "3"
+          MAX_AGE_HOURS: "48"
+          MIN_ITEMS: "2"
+          MIN_SCORE: "40"
+          HN_ENABLED: "1"
+          EDITOR_ENABLED: "1"
         run: python3 agent.py
+      - name: Save posted list
+        run: |
+          if [ -f posted.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add posted.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update posted news list"
+              git push
+            fi
+          fi
