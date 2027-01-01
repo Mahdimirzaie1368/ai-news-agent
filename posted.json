@@ -1,5 +1,27 @@
 {
- "links": {},
+ "links": {
+  "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": {
+   "at": "2027-01-01T21:59:05+00:00",
+   "score": 55,
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "type": "news",
+   "verification": "partial"
+  },
+  "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift": {
+   "at": "2027-01-01T21:59:05+00:00",
+   "score": 59,
+   "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+   "type": "news",
+   "verification": "verified"
+  },
+  "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder": {
+   "at": "2027-01-01T21:59:05+00:00",
+   "score": 51,
+   "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+   "type": "news",
+   "verification": "partial"
+  }
+ },
  "tools": [
   "ChatGPT",
   "Claude",
