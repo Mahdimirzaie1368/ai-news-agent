@@ -2,7 +2,8 @@
  "links": {},
  "tools": [
   "ChatGPT",
-  "Claude"
+  "Claude",
+  "Gemini"
  ],
  "topics": []
 }
