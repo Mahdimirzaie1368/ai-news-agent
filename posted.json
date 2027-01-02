@@ -7,6 +7,13 @@
    "type": "news",
    "verification": "partial"
   },
+  "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms": {
+   "at": "2027-01-02T12:56:35+00:00",
+   "score": 43,
+   "title": "How to regain control of your feed if you’re sticking with social media",
+   "type": "knowledge",
+   "verification": "partial"
+  },
   "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift": {
    "at": "2027-01-01T21:59:05+00:00",
    "score": 59,
@@ -27,5 +34,7 @@
   "Claude",
   "Gemini"
  ],
- "topics": []
+ "topics": [
+  "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents "
+ ]
 }
