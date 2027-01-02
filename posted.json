@@ -32,7 +32,8 @@
  "tools": [
   "ChatGPT",
   "Claude",
-  "Gemini"
+  "Gemini",
+  "Perplexity"
  ],
  "topics": [
   "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents "
